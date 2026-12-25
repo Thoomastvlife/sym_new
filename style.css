@@ -1,0 +1,163 @@
+:root{
+  --bg:#0a0d14;--bg2:#111625;--card:#161d31;--line:#26304d;
+  --text:#f2f5fb;--muted:#9aa7c2;
+  --red:#ff2e3f;--orange:#ff7a1a;--yellow:#ffc400;--green:#22c55e;--cyan:#00c2ff;--violet:#8b5cf6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.6;padding-bottom:72px}
+a{color:inherit;text-decoration:none}
+img,svg{max-width:100%}
+
+/* 速度線背景 */
+.speed-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:
+  radial-gradient(900px 500px at 85% -10%,rgba(0,194,255,.14),transparent 60%),
+  radial-gradient(800px 500px at -10% 30%,rgba(255,46,63,.12),transparent 60%),
+  linear-gradient(160deg,#0a0d14,#0d1220 55%,#0a0d14)}
+.speed-bg i{position:absolute;height:2px;width:46vw;border-radius:2px;opacity:.55;
+  background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+  transform:rotate(-14deg);animation:streak 3.2s linear infinite}
+.speed-bg i:nth-child(1){top:14%;left:-10%;animation-delay:0s}
+.speed-bg i:nth-child(2){top:30%;left:-20%;background:linear-gradient(90deg,transparent,var(--red),transparent);animation-delay:.9s}
+.speed-bg i:nth-child(3){top:52%;left:-15%;background:linear-gradient(90deg,transparent,var(--yellow),transparent);animation-delay:1.7s}
+.speed-bg i:nth-child(4){top:72%;left:-25%;background:linear-gradient(90deg,transparent,var(--violet),transparent);animation-delay:2.4s}
+@keyframes streak{0%{transform:translateX(-30vw) rotate(-14deg);opacity:0}25%{opacity:.6}100%{transform:translateX(150vw) rotate(-14deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.speed-bg i{animation:none}}
+
+/* 頂部導覽 */
+header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(10,13,20,.92);backdrop-filter:blur(10px);border-bottom:2px solid var(--red)}
+.topbar{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 16px 4px}
+.logo{font-size:22px;font-weight:900;font-style:italic;letter-spacing:1px;white-space:nowrap}
+.logo b{color:var(--red)}
+.logo small{display:block;font-size:11px;font-style:normal;font-weight:500;color:var(--muted);letter-spacing:3px}
+.top-phone{margin-left:auto;font-weight:800;font-style:italic;color:var(--yellow);white-space:nowrap}
+nav.tabs{max-width:1100px;margin:0 auto;display:flex;gap:4px;padding:6px 12px 10px;overflow-x:auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs a{flex:1 0 auto;text-align:center;padding:8px 12px;font-weight:700;font-size:15px;color:var(--muted);
+  background:var(--bg2);clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);transition:.15s}
+nav.tabs a:hover{color:#fff}
+nav.tabs a.active{color:#fff;background:var(--red)}
+nav.tabs a:nth-child(2).active{background:var(--orange)}
+nav.tabs a:nth-child(3).active{background:#b8860b}
+nav.tabs a:nth-child(4).active{background:var(--green)}
+nav.tabs a:nth-child(5).active{background:var(--cyan);color:#04121c}
+nav.tabs a:nth-child(6).active{background:var(--violet)}
+nav.tabs a:nth-child(7).active{background:#db2777}
+nav.tabs a:nth-child(8).active{background:#2563eb}
+
+main{max-width:1100px;margin:0 auto;padding:132px 16px 40px}
+h1{font-size:clamp(38px,8vw,72px);font-weight:900;font-style:italic;line-height:1.08;letter-spacing:1px}
+h1 .hl{color:var(--red)}
+h2{font-size:clamp(26px,5vw,38px);font-weight:900;font-style:italic;margin-bottom:6px}
+h2 .bar{display:inline-block;width:34px;height:8px;margin-right:10px;transform:skewX(-24deg);vertical-align:middle;background:var(--red)}
+.lead{color:var(--muted);font-size:17px;margin:10px 0 22px}
+.section{margin:38px 0}
+
+/* 營業狀態 */
+.status{display:inline-flex;align-items:center;gap:9px;padding:9px 16px;font-weight:800;
+  background:var(--card);border:1px solid var(--line);clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+.status .dot{width:11px;height:11px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);animation:pulse 1.6s infinite}
+.status.closed .dot{background:var(--red);box-shadow:0 0 12px var(--red);animation:none}
+@keyframes pulse{50%{opacity:.35}}
+
+/* 按鈕 */
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0}
+.btn{display:inline-block;padding:14px 28px;font-weight:900;font-size:17px;font-style:italic;color:#fff;
+  clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);transition:transform .12s}
+.btn:hover{transform:translateX(3px)}
+.btn.call{background:var(--red)}
+.btn.line{background:#06c755}
+.btn.nav{background:#2563eb}
+.btn.ghost{background:var(--card);border:1px solid var(--line)}
+
+/* 賣點色塊 */
+.points{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:26px 0}
+.points div{padding:18px 14px;font-weight:900;font-size:18px;font-style:italic;color:#0a0d14;
+  clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%)}
+.points small{display:block;font-size:13px;font-style:normal;font-weight:600;opacity:.75}
+.points .p1{background:var(--red);color:#fff}.points .p2{background:var(--yellow)}
+.points .p3{background:var(--green);color:#fff}.points .p4{background:var(--cyan)}
+@media(max-width:700px){.points{grid-template-columns:1fr 1fr}}
+
+/* 卡片格 */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--red);padding:22px 20px;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%)}
+.card:nth-child(2){border-top-color:var(--orange)}
+.card:nth-child(3){border-top-color:var(--yellow)}
+.card:nth-child(4){border-top-color:var(--green)}
+.card:nth-child(5){border-top-color:var(--cyan)}
+.card:nth-child(6){border-top-color:var(--violet)}
+.card h3{font-size:20px;font-weight:900;font-style:italic;margin-bottom:8px}
+.card p{color:var(--muted);font-size:15px}
+.card .tag{display:inline-block;margin-top:12px;padding:3px 12px;font-size:13px;font-weight:800;color:#0a0d14;background:var(--yellow);
+  clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+
+/* 車況判斷 */
+.triage-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.triage-btns button{padding:18px 8px;font-size:17px;font-weight:900;font-style:italic;color:#fff;background:var(--card);
+  border:2px solid var(--line);cursor:pointer;font-family:inherit;
+  clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);transition:.15s}
+.triage-btns button[data-c="red"]{border-color:var(--red)}
+.triage-btns button[data-c="orange"]{border-color:var(--orange)}
+.triage-btns button[data-c="yellow"]{border-color:var(--yellow)}
+.triage-btns button[data-c="green"]{border-color:var(--green)}
+.triage-btns button[data-c="cyan"]{border-color:var(--cyan)}
+.triage-btns button[data-c="violet"]{border-color:var(--violet)}
+.triage-btns button[aria-pressed="true"][data-c="red"]{background:var(--red)}
+.triage-btns button[aria-pressed="true"][data-c="orange"]{background:var(--orange)}
+.triage-btns button[aria-pressed="true"][data-c="yellow"]{background:var(--yellow);color:#0a0d14}
+.triage-btns button[aria-pressed="true"][data-c="green"]{background:var(--green)}
+.triage-btns button[aria-pressed="true"][data-c="cyan"]{background:var(--cyan);color:#04121c}
+.triage-btns button[aria-pressed="true"][data-c="violet"]{background:var(--violet)}
+.triage-panel{background:var(--card);border-left:6px solid var(--red);padding:22px}
+.triage-panel h3{font-size:22px;font-weight:900;font-style:italic;margin-bottom:8px}
+.triage-panel p{color:var(--muted)}
+@media(max-width:700px){.triage-btns{grid-template-columns:1fr 1fr}}
+
+/* 步驟 */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px;counter-reset:step}
+.step{background:var(--card);border:1px solid var(--line);padding:22px 20px;position:relative;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%)}
+.step::before{counter-increment:step;content:"0" counter(step);display:block;font-size:40px;font-weight:900;font-style:italic;color:var(--red);line-height:1}
+.step:nth-child(2)::before{color:var(--orange)}
+.step:nth-child(3)::before{color:var(--yellow)}
+.step:nth-child(4)::before{color:var(--green)}
+.step h3{font-size:19px;font-weight:900;margin:10px 0 6px}
+.step p{color:var(--muted);font-size:15px}
+
+/* FAQ */
+details{background:var(--card);border:1px solid var(--line);margin-bottom:10px}
+summary{padding:17px 20px;font-weight:800;font-size:17px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸ ";color:var(--red);font-weight:900}
+details[open] summary::before{content:"▾ "}
+details p{padding:0 20px 18px;color:var(--muted)}
+
+/* 表格/資訊 */
+.info{background:var(--card);border:1px solid var(--line);padding:8px 22px}
+.info table{width:100%;border-collapse:collapse}
+.info td{padding:13px 4px;border-bottom:1px solid var(--line);font-size:16px}
+.info tr:last-child td{border-bottom:none}
+.info td:first-child{color:var(--muted);width:34%}
+.info tr.today td{color:var(--yellow);font-weight:800}
+
+/* 評價 */
+.score{font-size:clamp(64px,14vw,110px);font-weight:900;font-style:italic;line-height:1;color:var(--yellow)}
+.stars{font-size:34px;color:var(--yellow);letter-spacing:6px}
+
+/* 跑馬燈 */
+.marquee{overflow:hidden;background:var(--red);transform:rotate(-1.2deg) scale(1.02);margin:34px -16px;padding:8px 0}
+.marquee div{white-space:nowrap;font-weight:900;font-style:italic;font-size:18px;animation:slide 18s linear infinite}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marquee div{animation:none}}
+
+footer{max-width:1100px;margin:0 auto;padding:26px 16px 10px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+
+/* 底部聯絡列 */
+.bottombar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:1fr 1fr 1fr;
+  background:rgba(10,13,20,.96);border-top:2px solid var(--line)}
+.bottombar a{padding:15px 4px;text-align:center;font-weight:900;font-size:16px;font-style:italic;color:#fff}
+.bottombar a.call{background:var(--red)}
+.bottombar a.line{background:#06c755}
+.bottombar a.nav{background:#2563eb}
