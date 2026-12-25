@@ -77,6 +77,25 @@
     });
   }
 
+  // 手機版漢堡選單收合
+  var menuBtn = document.querySelector(".menu-btn");
+  var header = document.querySelector("header");
+  if (menuBtn && header) {
+    menuBtn.addEventListener("click", function () {
+      var open = header.classList.toggle("nav-open");
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      menuBtn.setAttribute("aria-label", open ? "收起選單" : "開啟選單");
+    });
+    // 點選單連結後自動收起
+    header.querySelectorAll("nav.tabs a").forEach(function (a) {
+      a.addEventListener("click", function () {
+        header.classList.remove("nav-open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.setAttribute("aria-label", "開啟選單");
+      });
+    });
+  }
+
   // 複製地址
   var copyBtn = document.getElementById("copy-address");
   if (copyBtn) {
