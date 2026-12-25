@@ -123,9 +123,8 @@
     }, { passive: true });
   }
 
-  // 首頁 hero 滑動騎走：背景圖放大超出版面滿版裁切，往下滑整個背景
-  // 連續往右滑動（background-position 百分比位移，圖永遠蓋滿不露黑邊）
-  // 並逐漸淡出；滑回頂部背景滑回來。進度綁捲動位置 scrub。
+  // 首頁主視覺滑動騎走：往下滑機車圖往右移＋淡出，滑回頂部騎回來。
+  // 進度綁捲動位置 scrub，CSS 用 --ride-p 控制 transform/opacity。
   var hero = document.querySelector(".hero");
   if (hero) {
     var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -134,7 +133,6 @@
       rideTicking = false;
       if (reduceMotion.matches) {
         hero.style.removeProperty("--ride-p");
-        hero.style.removeProperty("--ride-fade");
         return;
       }
       var y = Math.max(0, window.scrollY || 0);
@@ -144,7 +142,6 @@
       // ease-out：起步快、離開畫面前放慢，像真的騎走
       var e = 1 - Math.pow(1 - p, 2);
       hero.style.setProperty("--ride-p", e.toFixed(4));
-      hero.style.setProperty("--ride-fade", (e * 0.55).toFixed(3));
     }
     window.addEventListener("scroll", function () {
       if (!rideTicking) {
