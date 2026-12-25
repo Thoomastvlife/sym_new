@@ -25,7 +25,11 @@ img,svg{max-width:100%}
 @media (prefers-reduced-motion:reduce){.speed-bg i{animation:none}}
 
 /* 頂部導覽 */
-header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(10,13,20,.92);backdrop-filter:blur(10px);border-bottom:2px solid var(--red)}
+header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(10,13,20,.92);backdrop-filter:blur(10px);border-bottom:2px solid var(--red);
+  transform:translateY(0);transition:transform .38s ease;will-change:transform}
+/* 往下滑慢慢滑出消失、往上滑慢慢出現（main.js 切換）；選單展開或鍵盤聚焦時不隱藏 */
+header.header-hidden{transform:translateY(-100%)}
+header.nav-open,header:focus-within{transform:translateY(0)}
 .topbar{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 16px 4px}
 .logo{font-size:22px;font-weight:900;font-style:italic;letter-spacing:1px;white-space:nowrap}
 .logo b{color:var(--red)}
@@ -216,5 +220,5 @@ footer{max-width:1100px;margin:0 auto;padding:26px 16px 10px;color:var(--muted);
     rgba(10,13,20,.40) 72%,#0a0d14 96%)}
 }
 @media (prefers-reduced-motion:reduce){
-  nav.tabs,.menu-btn span{transition:none}
+  nav.tabs,.menu-btn span,header{transition:none}
 }

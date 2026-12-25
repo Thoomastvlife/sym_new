@@ -82,6 +82,7 @@
   var header = document.querySelector("header");
   if (menuBtn && header) {
     menuBtn.addEventListener("click", function () {
+      header.classList.remove("header-hidden");
       var open = header.classList.toggle("nav-open");
       menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
       menuBtn.setAttribute("aria-label", open ? "收起選單" : "開啟選單");
@@ -94,6 +95,32 @@
         menuBtn.setAttribute("aria-label", "開啟選單");
       });
     });
+  }
+
+  // 頂部導覽列：往下滑慢慢滑出消失、往上滑慢慢出現；最頂部與選單展開時一定顯示
+  if (header) {
+    var lastY = window.scrollY || 0;
+    var ticking = false;
+    function onScroll() {
+      var y = Math.max(0, window.scrollY || 0);
+      var delta = y - lastY;
+      if (y <= 80 || header.classList.contains("nav-open")) {
+        header.classList.remove("header-hidden");
+        lastY = y;
+      } else if (Math.abs(delta) >= 8) {
+        // 累積滑動超過 8px 才切換，避免小幅抖動讓頂部條閃爍
+        if (delta > 0 && y > 140) header.classList.add("header-hidden");
+        else if (delta < 0) header.classList.remove("header-hidden");
+        lastY = y;
+      }
+      ticking = false;
+    }
+    window.addEventListener("scroll", function () {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(onScroll);
+      }
+    }, { passive: true });
   }
 
   // 複製地址
