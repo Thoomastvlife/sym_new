@@ -123,6 +123,42 @@
     }, { passive: true });
   }
 
+  // 首頁 hero 滑動騎走：往下滑車慢慢往右騎走（位移＋縮小＋淡出），
+  // 滑回頂部車騎回來。進度綁捲動位置 scrub，不用計時動畫。
+  var hero = document.querySelector(".hero");
+  if (hero) {
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var rideTicking = false;
+    function updateRide() {
+      rideTicking = false;
+      if (reduceMotion.matches) {
+        hero.style.removeProperty("--ride-x");
+        hero.style.removeProperty("--ride-s");
+        hero.style.removeProperty("--ride-fade");
+        return;
+      }
+      var y = Math.max(0, window.scrollY || 0);
+      // 捲過 hero 約 85% 高度時車完全騎走；hero 高度隨版面變，每次即時量
+      var range = Math.max(320, hero.offsetHeight * 0.85);
+      var p = Math.min(1, y / range);
+      // ease-out：起步快、離開畫面前放慢，像真的騎走
+      var e = 1 - Math.pow(1 - p, 2);
+      var rideX = e * Math.min(460, window.innerWidth * 0.5);
+      hero.style.setProperty("--ride-x", rideX.toFixed(1) + "px");
+      hero.style.setProperty("--ride-s", (1 - e * 0.14).toFixed(3));
+      hero.style.setProperty("--ride-fade", (e * 0.88).toFixed(3));
+    }
+    window.addEventListener("scroll", function () {
+      if (!rideTicking) {
+        rideTicking = true;
+        window.requestAnimationFrame(updateRide);
+      }
+    }, { passive: true });
+    window.addEventListener("resize", updateRide, { passive: true });
+    if (reduceMotion.addEventListener) reduceMotion.addEventListener("change", updateRide);
+    updateRide(); // 處理重新整理後瀏覽器還原捲動位置的情況
+  }
+
   // 複製地址
   var copyBtn = document.getElementById("copy-address");
   if (copyBtn) {
