@@ -47,11 +47,17 @@ nav.tabs a:nth-child(8).active{background:#2563eb}
 
 main{max-width:1100px;margin:0 auto;padding:132px 16px 40px}
 
-/* 首頁 hero 背景遮罩（桌機維持原漸層；手機版在下方 media query 變輕） */
-.hero{position:relative;isolation:isolate}
+/* 首頁 hero：主圖 1200×800，機車主體 x 22%–61%、騎士頭盔 y≈10%、輪底 y≈93%。
+   cover 在寬幅 hero 會裁掉騎士上半身與車頭尾，改以高度貼合（auto 104%）讓整台車入鏡，
+   圖靠右、文字靠左暗區；遮罩變輕讓車身明亮。 */
+.hero{position:relative;isolation:isolate;background-color:#05070c;background-repeat:no-repeat;
+  background-size:auto 104%!important;background-position:82% 46%!important;
+  min-height:clamp(600px,86svh,800px);display:flex;flex-direction:column;
+  justify-content:center;align-items:flex-start}
+.hero .lead{max-width:560px}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background-image:linear-gradient(to bottom,rgba(10,13,20,.45),transparent 26%,transparent 62%,#0a0d14 100%),
-    linear-gradient(90deg,rgba(5,8,16,.90) 0%,rgba(5,8,16,.62) 42%,rgba(5,8,16,.15) 72%,rgba(5,8,16,0) 100%)}
+  background-image:linear-gradient(to bottom,rgba(10,13,20,.28),transparent 24%,transparent 68%,#0a0d14 100%),
+    linear-gradient(90deg,rgba(5,8,16,.82) 0%,rgba(5,8,16,.52) 34%,rgba(5,8,16,.12) 62%,rgba(5,8,16,0) 78%)}
 h1{font-size:clamp(38px,8vw,72px);font-weight:900;font-style:italic;line-height:1.08;letter-spacing:1px}
 h1 .hl{color:var(--red)}
 h2{font-size:clamp(26px,5vw,38px);font-weight:900;font-style:italic;margin-bottom:6px}
@@ -197,16 +203,17 @@ footer{max-width:1100px;margin:0 auto;padding:26px 16px 10px;color:var(--muted);
   header.nav-open nav.tabs{max-height:320px;padding:2px 12px 12px;opacity:1}
   nav.tabs a{padding:13px 10px;font-size:16px}
   main{padding-top:92px}
-  /* 手機版 hero：機車主體在圖面 22%–61%，cover+72% 會裁掉；
-     改放大比例置中上部、文字移到車下方，遮罩大幅變輕（≤45%） */
-  .hero{margin-top:-92px!important;min-height:88svh;
-    padding:clamp(400px,112vw,560px) 20px 64px!important;
+  /* 手機版 hero：圖寬 168vw（390px 螢幕→655×437），position 40% 讓主體
+     x 22%–61% 落在畫面約 38–294px 整台入鏡，圖頂 64px 避開固定導覽列，
+     騎士頭盔約 y108、輪底約 y471；文字排在車下方暗底，遮罩輕（≤40%）車身明亮 */
+  .hero{margin-top:-92px!important;min-height:0;display:block;
+    padding:clamp(445px,124vw,560px) 20px 64px!important;
     background-color:#0a0d14;background-repeat:no-repeat;
-    background-size:min(170vw,900px) auto!important;
-    background-position:42% 72px!important}
+    background-size:168vw auto!important;
+    background-position:40% 64px!important}
   .hero::before{background-image:linear-gradient(to bottom,
-    rgba(10,13,20,.35),transparent 24%,transparent 52%,
-    rgba(10,13,20,.45) 74%,#0a0d14 96%)}
+    rgba(10,13,20,.18),transparent 22%,transparent 50%,
+    rgba(10,13,20,.40) 72%,#0a0d14 96%)}
 }
 @media (prefers-reduced-motion:reduce){
   nav.tabs,.menu-btn span{transition:none}
