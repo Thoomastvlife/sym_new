@@ -123,8 +123,9 @@
     }, { passive: true });
   }
 
-  // 首頁 hero 滑動騎走：往下滑車慢慢往右騎走（位移＋縮小＋淡出），
-  // 滑回頂部車騎回來。進度綁捲動位置 scrub，不用計時動畫。
+  // 首頁 hero 滑動騎走：背景圖放大超出版面滿版裁切，往下滑整個背景
+  // 連續往右滑動（background-position 百分比位移，圖永遠蓋滿不露黑邊）
+  // 並逐漸淡出；滑回頂部背景滑回來。進度綁捲動位置 scrub。
   var hero = document.querySelector(".hero");
   if (hero) {
     var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -132,21 +133,18 @@
     function updateRide() {
       rideTicking = false;
       if (reduceMotion.matches) {
-        hero.style.removeProperty("--ride-x");
-        hero.style.removeProperty("--ride-s");
+        hero.style.removeProperty("--ride-p");
         hero.style.removeProperty("--ride-fade");
         return;
       }
       var y = Math.max(0, window.scrollY || 0);
-      // 捲過 hero 約 85% 高度時車完全騎走；hero 高度隨版面變，每次即時量
+      // 捲過 hero 約 85% 高度時背景滑到底；hero 高度隨版面變，每次即時量
       var range = Math.max(320, hero.offsetHeight * 0.85);
       var p = Math.min(1, y / range);
       // ease-out：起步快、離開畫面前放慢，像真的騎走
       var e = 1 - Math.pow(1 - p, 2);
-      var rideX = e * Math.min(460, window.innerWidth * 0.5);
-      hero.style.setProperty("--ride-x", rideX.toFixed(1) + "px");
-      hero.style.setProperty("--ride-s", (1 - e * 0.14).toFixed(3));
-      hero.style.setProperty("--ride-fade", (e * 0.88).toFixed(3));
+      hero.style.setProperty("--ride-p", e.toFixed(4));
+      hero.style.setProperty("--ride-fade", (e * 0.55).toFixed(3));
     }
     window.addEventListener("scroll", function () {
       if (!rideTicking) {

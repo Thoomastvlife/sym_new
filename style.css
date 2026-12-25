@@ -52,14 +52,15 @@ nav.tabs a:nth-child(8).active{background:#2563eb}
 main{max-width:1100px;margin:0 auto;padding:132px 16px 40px}
 
 /* 首頁 hero：主圖 1200×800，機車主體 x 22%–61%、騎士頭盔 y≈10%、輪底 y≈93%。
-   cover 在寬幅 hero 會裁掉騎士上半身與車頭尾，改以高度貼合（auto 104%）讓整台車入鏡，
-   圖靠右、文字靠左暗區；遮罩變輕讓車身明亮。 */
-/* 滑動騎走：main.js 依捲動進度寫入 --ride-x（往右位移 px）、
-   --ride-s（縮放倍率）、--ride-fade（淡出遮罩透明度）；
-   用 px 位移而非 %，桌機（圖比容器窄）與手機（圖比容器寬）方向才一致往右 */
+   維持滿版裁切（不做整張圖 contain）：背景圖刻意放大到超出版面
+   （桌機寬 ≥122vw 且高 ≥88svh，永遠蓋滿 hero），
+   滑動時用 background-position 百分比連續位移——位置在 0%–100% 之間
+   圖永遠蓋滿、不會露出沒圖的黑邊，看起來是整個背景一起滑動騎走。
+   main.js 依捲動進度寫入 --ride-p（0→1）與 --ride-fade（淡出遮罩） */
 .hero{position:relative;isolation:isolate;background-color:#05070c;background-repeat:no-repeat;
-  background-size:auto calc(104% * var(--ride-s,1))!important;
-  background-position:calc(82% + var(--ride-x,0px)) 46%!important;
+  --ride-from:64%;--ride-to:10%;
+  background-size:max(122vw,132svh) auto!important;
+  background-position:calc(var(--ride-from) + (var(--ride-to) - var(--ride-from)) * var(--ride-p,0)) 15%!important;
   min-height:clamp(600px,86svh,800px);display:flex;flex-direction:column;
   justify-content:center;align-items:flex-start}
 .hero .lead{max-width:560px}
@@ -214,20 +215,23 @@ footer{max-width:1100px;margin:0 auto;padding:26px 16px 10px;color:var(--muted);
   header.nav-open nav.tabs{max-height:320px;padding:2px 12px 12px;opacity:1}
   nav.tabs a{padding:13px 10px;font-size:16px}
   main{padding-top:92px}
-  /* 手機版 hero：圖寬 168vw（390px 螢幕→655×437），position 40% 讓主體
-     x 22%–61% 落在畫面約 38–294px 整台入鏡，圖頂 64px 避開固定導覽列，
-     騎士頭盔約 y108、輪底約 y471；文字排在車下方暗底，遮罩輕（≤40%）車身明亮 */
-  .hero{margin-top:-92px!important;min-height:0;display:block;
-    padding:clamp(445px,124vw,560px) 20px 64px!important;
-    background-color:#0a0d14;background-repeat:no-repeat;
-    background-size:calc(168vw * var(--ride-s,1)) auto!important;
-    background-position:calc(40% + var(--ride-x,0px)) 64px!important}
+  /* 手機版 hero：同樣滿版裁切＋整片背景滑動。圖高 ≥112% hero 高
+     （寬 = 高×1.5，永遠蓋滿），position 從 38% 連續移到 12%，
+     整片背景往右滑約 220px（390px 螢幕），全程不露黑邊；
+     文字疊在圖上，靠下方漸層遮罩維持可讀 */
+  .hero{margin-top:-92px!important;min-height:82svh;display:block;
+    padding:150px 20px 72px!important;
+    background-color:#05070c;background-repeat:no-repeat;
+    --ride-from:38%;--ride-to:12%;
+    background-size:auto max(112%,175vw)!important;
+    background-position:calc(var(--ride-from) + (var(--ride-to) - var(--ride-from)) * var(--ride-p,0)) 18%!important}
   .hero::before{background-image:linear-gradient(to bottom,
-    rgba(10,13,20,.18),transparent 22%,transparent 50%,
-    rgba(10,13,20,.40) 72%,#0a0d14 96%)}
+    rgba(10,13,20,.30),transparent 26%,transparent 48%,
+    rgba(10,13,20,.55) 76%,#0a0d14 98%),
+    linear-gradient(90deg,rgba(5,8,16,.55) 0%,rgba(5,8,16,.18) 55%,rgba(5,8,16,0) 85%)}
 }
 @media (prefers-reduced-motion:reduce){
   nav.tabs,.menu-btn span,header{transition:none}
-  /* 滑動騎走停用：車固定原位不淡出 */
-  .hero{--ride-x:0px!important;--ride-s:1!important;--ride-fade:0!important}
+  /* 滑動騎走停用：背景固定原位不淡出 */
+  .hero{--ride-p:0!important;--ride-fade:0!important}
 }
