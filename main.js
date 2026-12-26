@@ -6,8 +6,7 @@
   var day = now.getDay();
   var mins = now.getHours() * 60 + now.getMinutes();
   var open = null, close = null;
-  if (day >= 1 && day <= 5) { open = 11 * 60; close = 21 * 60; }
-  if (day === 6) { open = 11 * 60; close = 20 * 60 + 30; }
+  if (day >= 1 && day <= 6) { open = 11 * 60; close = 21 * 60 + 30; }
   if (open === null) {
     el.textContent = "● 今天公休，明天 11:00 開門";
   } else if (mins >= open && mins < close) {
