@@ -77,3 +77,6 @@ footer a{color:var(--red);font-weight:700}
   .tel{font-size:17px}
   .hero img{height:62vh}
 }
+
+.legal h2{font-size:20px;margin:28px 0 8px}.legal p{color:#333;line-height:1.8}
+footer .legal-links a{color:var(--grey);font-size:14px}footer .copy{color:var(--grey);font-size:13px}
